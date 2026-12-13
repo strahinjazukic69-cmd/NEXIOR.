@@ -1,0 +1,275 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#191a1c" />
+  <meta name="description" content="NEXIOR — Your AI-powered Blender creation assistant." />
+  <title>NEXIOR — Blender AI</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+  <script type="module" src="/src/main.ts" defer></script>
+</head>
+
+<body>
+
+  <!-- NEXIOR OPENING SCREEN -->
+  <div id="splash-screen" class="splash-screen">
+    <img
+      src="/src/assets/nexior-splash.jpg"
+      alt="NEXIOR"
+    />
+  </div>
+
+  <div class="app-shell">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark">N</div>
+          <div class="brand-name">
+            <strong>NEXIOR</strong>
+            <span>BLENDER AI</span>
+          </div>
+          <button class="sidebar-menu" title="Sidebar options are not connected yet" disabled>•••</button>
+        </div>
+
+        <button class="new-chat" id="new-chat">
+          <span class="new-chat-icon">＋</span>
+          <span>New conversation</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <nav class="main-navigation">
+          <div class="nav-label">WORKSPACE</div>
+
+          <button class="nav-item active" data-page="chat">
+            <span class="nav-icon">◈</span>
+            <span>Chat</span>
+          </button>
+
+          <button class="nav-item" data-page="projects">
+            <span class="nav-icon">▤</span>
+            <span>Projects</span>
+          </button>
+
+          <button class="nav-item" data-page="references">
+            <span class="nav-icon">▧</span>
+            <span>Reference library</span>
+          </button>
+
+          <div class="nav-label blender-label">BLENDER</div>
+
+          <button class="nav-item" data-page="modeling">
+            <span class="nav-icon">◇</span>
+            <span>Modeling assistant</span>
+          </button>
+
+          <button class="nav-item" data-page="workflows">
+            <span class="nav-icon">⌁</span>
+            <span>Workflows</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- CONVERSATION HISTORY -->
+      <div class="history-section">
+        <div class="history-heading">
+          <span>RECENT CONVERSATIONS</span>
+          <button title="History options are not connected yet" disabled>•••</button>
+        </div>
+
+        <div class="history-empty">
+          <span class="history-empty-icon">◷</span>
+          <p>Your conversations will<br />appear here.</p>
+        </div>
+
+        <div id="conversation-history"></div>
+      </div>
+
+      <!-- BOTTOM SIDEBAR -->
+      <div class="sidebar-bottom">
+
+        <div class="blender-connection">
+          <div class="blender-icon">B</div>
+          <div class="connection-info">
+            <strong>Blender</strong>
+            <span id="blender-status">Bridge not connected</span>
+          </div>
+          <span class="connection-dot"></span>
+        </div>
+
+        <button class="settings-button" id="settings-button">
+          <span>⚙</span>
+          <span>Settings</span>
+        </button>
+
+        <div class="account-area">
+          <div class="account-avatar">U</div>
+          <div class="account-info">
+            <strong>Local User</strong>
+            <span>NEXIOR workspace</span>
+          </div>
+          <button class="account-menu" title="Account menu is not connected yet" disabled>•••</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CHAT APPLICATION -->
+    <main class="main-panel">
+
+      <!-- TOP BAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="workspace-indicator"></span>
+          <span class="workspace-name">NEXIOR</span>
+          <span class="topbar-divider">/</span>
+          <span class="current-page">New conversation</span>
+        </div>
+
+        <div class="topbar-right">
+          <div class="assistant-mode">
+            <span class="mode-dot"></span>
+            <span id="ollama-status-label">Ollama · checking</span>
+          </div>
+          <button class="topbar-button" title="Help is not connected yet" disabled>?</button>
+          <button class="topbar-button" title="More options are not connected yet" disabled>•••</button>
+        </div>
+      </header>
+
+      <!-- CHAT CONTENT -->
+      <section class="chat-area">
+
+        <!-- WELCOME SCREEN -->
+        <div class="welcome-screen" id="welcome-screen">
+
+          <div class="welcome-badge">
+            <span class="welcome-badge-dot"></span>
+            YOUR BLENDER CREATION ASSISTANT
+          </div>
+
+          <div class="welcome-heading">
+            <h1>What are we<br />creating <span>today?</span></h1>
+          </div>
+
+          <p class="welcome-description">
+            From your first Blender project to incredibly detailed 3D worlds.
+            Tell NEXIOR what you have in mind.
+          </p>
+
+          <!-- SUGGESTIONS -->
+          <div class="suggestion-area">
+            <div class="suggestion-heading">
+              <span>GET STARTED</span>
+              <span>CHOOSE A DIRECTION</span>
+            </div>
+
+            <div class="suggestion-grid">
+
+              <button class="suggestion-card"
+                data-prompt="Help me create a detailed 3D model in Blender.">
+                <div class="suggestion-icon">◇</div>
+                <div class="suggestion-content">
+                  <strong>Create a 3D model</strong>
+                  <small>Cars, characters, props and more</small>
+                </div>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+
+              <button class="suggestion-card"
+                data-prompt="Help me create a detailed Blender environment.">
+                <div class="suggestion-icon">▧</div>
+                <div class="suggestion-content">
+                  <strong>Build an environment</strong>
+                  <small>Worlds, buildings and landscapes</small>
+                </div>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+
+              <button class="suggestion-card"
+                data-prompt="Help me create realistic materials and textures in Blender.">
+                <div class="suggestion-icon">◉</div>
+                <div class="suggestion-content">
+                  <strong>Materials & textures</strong>
+                  <small>Surfaces, details and lighting</small>
+                </div>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+
+              <button class="suggestion-card"
+                data-prompt="Teach me Blender step by step through a practical project.">
+                <div class="suggestion-icon">⌘</div>
+                <div class="suggestion-content">
+                  <strong>Learn Blender</strong>
+                  <small>Practice, explore and improve</small>
+                </div>
+                <span class="suggestion-arrow">↗</span>
+              </button>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- MESSAGES -->
+        <div class="messages" id="messages"></div>
+
+      </section>
+
+      <!-- MESSAGE COMPOSER -->
+      <footer class="composer-area">
+
+        <form class="composer" id="chat-form">
+
+          <textarea
+            id="chat-input"
+            placeholder="Describe what you want to create in Blender..."
+            rows="2"
+            aria-label="Message NEXIOR"
+          ></textarea>
+
+          <div class="composer-bottom">
+
+            <div class="composer-left-tools">
+              <button type="button" class="composer-tool" title="Add attachment">
+                ＋
+              </button>
+
+              <button type="button" class="composer-tool" title="Reference image">
+                ▧
+              </button>
+
+              <span class="composer-separator"></span>
+
+              <button type="button" class="composer-mode">
+                <span class="mode-indicator"></span>
+                Blender workspace
+                <span class="mode-chevron">⌄</span>
+              </button>
+            </div>
+
+            <div class="composer-right-tools">
+              <span class="composer-hint">Enter to send</span>
+              <button type="button" class="stop-button" id="stop-button" title="Stop generation" hidden>
+                Stop
+              </button>
+              <button type="submit" class="send-button" id="send-button" title="Send message" aria-label="Send message">
+                ↑
+              </button>
+            </div>
+
+          </div>
+        </form>
+
+        <div class="composer-footer">
+          <span>NEXIOR 0.2 · LOCAL MODEL CHAT</span>
+          <span>BLENDER BRIDGE NOT CONNECTED</span>
+        </div>
+
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
